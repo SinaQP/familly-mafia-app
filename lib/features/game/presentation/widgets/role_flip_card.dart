@@ -1,4 +1,4 @@
-﻿import 'dart:math' as math;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -41,10 +41,10 @@ class RoleFlipCard extends StatelessWidget {
             child: Container(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: Colors.white.withOpacity(0.12)),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.45),
+                    color: Colors.black.withValues(alpha: 0.45),
                     blurRadius: 30,
                     offset: const Offset(0, 16),
                   ),
@@ -67,7 +67,7 @@ class RoleFlipCard extends StatelessWidget {
                         gradient: RadialGradient(
                           center: const Alignment(0, -0.8),
                           radius: 1.2,
-                          colors: [Colors.white.withOpacity(0.06), Colors.transparent],
+                          colors: [Colors.white.withValues(alpha: 0.06), Colors.transparent],
                         ),
                       ),
                     ),
@@ -145,10 +145,10 @@ class _BackFace extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(999),
-              color: Colors.white.withOpacity(0.1),
-              border: Border.all(color: Colors.white.withOpacity(0.16)),
+              color: Colors.white.withValues(alpha: 0.1),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
             ),
-            child: const Text('توضیحات', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: const Text('???????', style: TextStyle(fontWeight: FontWeight.w600)),
           ),
           const SizedBox(height: 10),
           Text(
@@ -194,7 +194,7 @@ class _RotateButton extends StatelessWidget {
     return IconButton.filledTonal(
       onPressed: onPressed,
       style: IconButton.styleFrom(
-        backgroundColor: Colors.white.withOpacity(0.12),
+        backgroundColor: Colors.white.withValues(alpha: 0.12),
         foregroundColor: Colors.white,
       ),
       icon: SvgPicture.asset(

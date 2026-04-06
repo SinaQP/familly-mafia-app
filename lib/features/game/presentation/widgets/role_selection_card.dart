@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 import '../../domain/role.dart';
 import 'faction_badge.dart';
@@ -29,9 +29,9 @@ class RoleSelectionCard extends StatelessWidget {
         child: Ink(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            color: checked ? accent.withOpacity(0.12) : const Color(0x5514141B),
+            color: checked ? accent.withValues(alpha: 0.12) : const Color(0x5514141B),
             border: Border.all(
-              color: checked ? accent.withOpacity(0.5) : const Color(0x33FFFFFF),
+              color: checked ? accent.withValues(alpha: 0.5) : const Color(0x33FFFFFF),
               width: 1.1,
             ),
           ),

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/widgets/gradient_scaffold.dart';
@@ -62,12 +62,12 @@ class _InfoScreenState extends ConsumerState<InfoScreen> {
           child: Column(
             children: [
               const Text(
-                'معرفی نقش‌ها',
+                '????? ??????',
                 style: TextStyle(color: Color(0xFFB8B8C5), fontSize: 14),
               ),
               const SizedBox(height: 4),
               const Text(
-                'شخصیت‌ها',
+                '????????',
                 style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 14),
@@ -122,7 +122,7 @@ class _InfoScreenState extends ConsumerState<InfoScreen> {
                               borderRadius: BorderRadius.circular(999),
                               color: i == _index
                                   ? theme.dot
-                                  : Colors.white.withOpacity(0.3),
+                                  : Colors.white.withValues(alpha: 0.3),
                             ),
                           ),
                       ],

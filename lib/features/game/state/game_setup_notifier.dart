@@ -1,6 +1,6 @@
 ﻿import 'dart:math';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart' show StateNotifier;
 
 import '../data/game_setup_repository.dart';
 import '../data/role_catalog.dart';
@@ -107,7 +107,7 @@ class GameSetupNotifier extends StateNotifier<GameSetupState> {
       return;
     }
 
-    final next = {...state.selectedRoles};
+    final next = <RoleId>{...state.selectedRoles};
 
     if (next.contains(roleId)) {
       next.remove(roleId);
@@ -163,13 +163,19 @@ class GameSetupNotifier extends StateNotifier<GameSetupState> {
 
     final independentRoster = independentSelected.map((role) => role.copyWith(player: '')).toList(growable: false);
 
+    final combinedRoles = <Role>[
+      ...cityRoster,
+      ...mafiaRoster,
+      ...independentRoster,
+    ];
+
     final payload = GameSetup(
       playerCount: state.players,
       cityCount: state.cityCountValue,
       mafiaCount: state.mafiaCountValue,
       includeIndependent: state.includeIndependent,
       independentCount: state.independentCount,
-      roles: [...cityRoster, ...mafiaRoster, ...independentRoster].take(state.players).toList(growable: false),
+      roles: combinedRoles.take(state.players).toList(growable: false),
     );
 
     await _repository.saveSetup(payload);
@@ -267,7 +273,7 @@ class GameSetupNotifier extends StateNotifier<GameSetupState> {
   }
 
   void _normalizeSelections() {
-    final next = {...state.selectedRoles};
+    final next = <RoleId>{...state.selectedRoles};
 
     next.add(RoleId.citizen);
     next.add(RoleId.mafia);

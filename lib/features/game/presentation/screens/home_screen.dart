@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -33,13 +33,13 @@ class HomeScreen extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: const Color(0x99101016),
                     borderRadius: BorderRadius.circular(26),
-                    border: Border.all(color: Colors.white.withOpacity(0.12)),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        'مافیا',
+                        '?????',
                         style: TextStyle(
                           fontSize: 38,
                           fontWeight: FontWeight.w800,
@@ -56,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                             backgroundColor: const Color(0xFFE0102F),
                           ),
                           child: const Text(
-                            'شروع بازی',
+                            '???? ????',
                             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                           ),
                         ),
@@ -71,7 +71,7 @@ class HomeScreen extends StatelessWidget {
                             backgroundColor: const Color(0xAA2B0E16),
                           ),
                           child: const Text(
-                            'توضیحات',
+                            '???????',
                             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                           ),
                         ),
