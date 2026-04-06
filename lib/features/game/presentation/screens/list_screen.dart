@@ -175,7 +175,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
               Expanded(
                 child: ListView.separated(
                   itemCount: roles.length,
-                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  separatorBuilder: (context, index) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     final role = roles[index];
                     final playerName = (role.player ?? '').trim().isEmpty ? 'بازیکن ${index + 1}' : role.player!.trim();
