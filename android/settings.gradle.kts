@@ -11,12 +11,8 @@ pluginManagement {
     includeBuild("$flutterSdkPath/packages/flutter_tools/gradle")
 
     repositories {
-        // Mirrors first (helpful on restricted/unstable networks)
-        maven("https://maven.aliyun.com/repository/google")
-        maven("https://maven.aliyun.com/repository/public")
-        maven("https://maven.aliyun.com/repository/gradle-plugin")
-        maven("https://repo1.maven.org/maven2")
-        maven("https://maven.google.com")
+        // Keep official repos only here. A flaky mirror can abort resolution
+        // before Gradle gets a chance to use the canonical source.
         google()
         mavenCentral()
         gradlePluginPortal()

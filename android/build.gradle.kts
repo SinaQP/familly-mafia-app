@@ -1,10 +1,7 @@
 allprojects {
     repositories {
-        // Mirrors first (helpful on restricted/unstable networks)
-        maven(url = "https://maven.aliyun.com/repository/google")
-        maven(url = "https://maven.aliyun.com/repository/public")
-        maven(url = "https://repo1.maven.org/maven2")
-        maven(url = "https://maven.google.com")
+        // Keep official repos only here. A flaky mirror can abort resolution
+        // before Gradle gets a chance to use the canonical source.
         google()
         mavenCentral()
     }
