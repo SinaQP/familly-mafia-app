@@ -206,17 +206,19 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(12),
-                                  child: Image.asset(
-                                    role.imageAsset,
+                                  child: Container(
                                     width: 72,
                                     height: 92,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) => Container(
+                                    color: const Color(0xFF161620),
+                                    alignment: Alignment.center,
+                                    child: Image.asset(
+                                      role.imageAsset,
                                       width: 72,
                                       height: 92,
-                                      color: const Color(0xFF161620),
-                                      alignment: Alignment.center,
-                                      child: const Icon(Icons.image_not_supported_outlined),
+                                      fit: BoxFit.contain,
+                                      errorBuilder: (context, error, stackTrace) => const Icon(
+                                        Icons.image_not_supported_outlined,
+                                      ),
                                     ),
                                   ),
                                 ),

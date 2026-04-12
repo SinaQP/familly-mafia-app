@@ -47,15 +47,16 @@ class RoleSelectionCard extends StatelessWidget {
                     height: 128,
                     color: const Color(0xFF171722),
                     alignment: Alignment.center,
-                    child: Image.asset(
-                      role.imageAsset,
-                      width: 96,
-                      height: 128,
-                      fit: BoxFit.contain,
-                      alignment: Alignment.center,
-                      errorBuilder: (context, error, stackTrace) {
-                        return const Icon(Icons.image_not_supported_outlined);
-                      },
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                      child: Image.asset(
+                        role.imageAsset,
+                        fit: BoxFit.contain,
+                        alignment: Alignment.center,
+                        errorBuilder: (context, error, stackTrace) {
+                          return const Icon(Icons.image_not_supported_outlined);
+                        },
+                      ),
                     ),
                   ),
                 ),
