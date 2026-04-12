@@ -84,17 +84,17 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text('???? ????? ????', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                        const Text('لیست آماده نیست', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                         const SizedBox(height: 10),
                         const Text(
-                          '???? ???????? ????? ????. ??? ??????? ?? ??? ??.',
+                          'هنوز اطلاعاتی ذخیره نشده. اول کارت‌ها رو پخش کن.',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Color(0xFFB8B8C5)),
                         ),
                         const SizedBox(height: 18),
                         FilledButton(
                           onPressed: () => context.go('/'),
-                          child: const Text('????? ?? ???????'),
+                          child: const Text('برگشت به تنظیمات'),
                         ),
                       ],
                     ),
@@ -119,7 +119,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                 children: [
                   const Expanded(
                     child: Text(
-                      '???? ?????????',
+                      'لیست بازیکن‌ها',
                       textAlign: TextAlign.right,
                       style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
                     ),
@@ -131,20 +131,20 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                       color: Colors.white.withValues(alpha: 0.06),
                       border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                     ),
-                    child: Text('?? ${roles.length}'),
+                    child: Text('کل ${roles.length}'),
                   ),
                 ],
               ),
               const SizedBox(height: 10),
               Row(
                 children: [
-                  const Text('???? ????', style: TextStyle(color: Color(0xFFB8B8C5))),
+                  const Text('حالت بازی', style: TextStyle(color: Color(0xFFB8B8C5))),
                   const Spacer(),
                   SegmentedButton<bool>(
                     showSelectedIcon: false,
                     segments: const [
-                      ButtonSegment<bool>(value: false, label: Text('???')),
-                      ButtonSegment<bool>(value: true, label: Text('??')),
+                      ButtonSegment<bool>(value: false, label: Text('روز')),
+                      ButtonSegment<bool>(value: true, label: Text('شب')),
                     ],
                     selected: {state.isNightPhase},
                     onSelectionChanged: (selection) {
@@ -159,15 +159,15 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  _CountChip(label: '???', count: cityCount, color: const Color(0xFF1FA2FF)),
-                  _CountChip(label: '?????', count: mafiaCount, color: const Color(0xFFF44336)),
+                  _CountChip(label: 'شهر', count: cityCount, color: const Color(0xFF1FA2FF)),
+                  _CountChip(label: 'مافیا', count: mafiaCount, color: const Color(0xFFF44336)),
                   if (setup?.includeIndependent ?? false)
-                    _CountChip(label: '?????', count: independentCount, color: const Color(0xFFC48CFF)),
+                    _CountChip(label: 'مستقل', count: independentCount, color: const Color(0xFFC48CFF)),
                 ],
               ),
               const SizedBox(height: 8),
               const Text(
-                '????: ??? ???? ??? ???? ????/????? ????? ???? ??????.',
+                'نکته: این لیست فقط برای راوی/ادمین نمایش داده می‌شود.',
                 textAlign: TextAlign.right,
                 style: TextStyle(color: Color(0xFFB8B8C5), fontSize: 12),
               ),
@@ -178,7 +178,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                   separatorBuilder: (context, index) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     final role = roles[index];
-                    final playerName = (role.player ?? '').trim().isEmpty ? '?????? ${index + 1}' : role.player!.trim();
+                    final playerName = (role.player ?? '').trim().isEmpty ? 'بازیکن ${index + 1}' : role.player!.trim();
 
                     return Card(
                       child: Padding(

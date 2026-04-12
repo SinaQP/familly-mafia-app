@@ -58,13 +58,6 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
     _syncController(_cityController, state.cityCount);
     _syncController(_mafiaController, state.mafiaCount);
 
-    final width = MediaQuery.sizeOf(context).width;
-    final crossAxisCount = width > 1200
-        ? 4
-        : width > 900
-            ? 3
-            : 2;
-
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
@@ -133,16 +126,11 @@ class _SetupScreenState extends ConsumerState<SetupScreen> {
                         ],
                       ),
                       const SizedBox(height: 14),
-                      GridView.builder(
+                      ListView.separated(
                         itemCount: state.availableRoles.length,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: crossAxisCount,
-                          childAspectRatio: 1.22,
-                          crossAxisSpacing: 10,
-                          mainAxisSpacing: 10,
-                        ),
+                        separatorBuilder: (context, index) => const SizedBox(height: 12),
                         itemBuilder: (context, index) {
                           final role = state.availableRoles[index];
                           final checked = _isChecked(state, role);

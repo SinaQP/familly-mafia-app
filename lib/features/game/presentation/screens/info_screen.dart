@@ -62,12 +62,12 @@ class _InfoScreenState extends ConsumerState<InfoScreen> {
           child: Column(
             children: [
               const Text(
-                '????? ??????',
+                'معرفی نقش‌ها',
                 style: TextStyle(color: Color(0xFFB8B8C5), fontSize: 14),
               ),
               const SizedBox(height: 4),
               const Text(
-                '????????',
+                'شخصیت‌ها',
                 style: TextStyle(fontSize: 32, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 14),

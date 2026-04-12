@@ -65,17 +65,17 @@ class _DealScreenState extends ConsumerState<DealScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text('???????? ???? ???', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                        const Text('اطلاعاتی پیدا نشد', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                         const SizedBox(height: 10),
                         const Text(
-                          '??? ?? ???? ??? ??????? ???? ?? ????? ??? ? ????? ??.',
+                          'اول از صفحه قبل تنظیمات بازی رو انجام بده و تایید کن.',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Color(0xFFB8B8C5)),
                         ),
                         const SizedBox(height: 18),
                         FilledButton(
                           onPressed: () => context.go('/'),
-                          child: const Text('?????'),
+                          child: const Text('برگشت'),
                         ),
                       ],
                     ),
@@ -100,9 +100,9 @@ class _DealScreenState extends ConsumerState<DealScreen> {
             children: [
               Row(
                 children: [
-                  Text('?????? ????? ${state.dealIndex + 1}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                  Text('بازیکن شماره ${state.dealIndex + 1}', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const Spacer(),
-                  Text('??????????: $remaining', style: const TextStyle(color: Color(0xFFB8B8C5))),
+                  Text('باقی‌مانده: $remaining', style: const TextStyle(color: Color(0xFFB8B8C5))),
                 ],
               ),
               const SizedBox(height: 8),
@@ -136,7 +136,7 @@ class _DealScreenState extends ConsumerState<DealScreen> {
                               children: [
                                 FactionBadge(faction: role.faction),
                                 const Spacer(),
-                                const Text('???? ??? ???? ?????? ???? ?? ????? ??', style: TextStyle(color: Color(0xFFB8B8C5))),
+                                const Text('لطفا فقط خودِ بازیکن کارت رو ببینه', style: TextStyle(color: Color(0xFFB8B8C5))),
                               ],
                             ),
                             const SizedBox(height: 10),
@@ -170,8 +170,8 @@ class _DealScreenState extends ConsumerState<DealScreen> {
                               textAlign: TextAlign.right,
                               onChanged: notifier.updateCurrentPlayerName,
                               decoration: const InputDecoration(
-                                labelText: '??? ??????',
-                                hintText: '????: ???',
+                                labelText: 'اسم بازیکن',
+                                hintText: 'مثلا: علی',
                               ),
                             ),
                           ],
@@ -189,10 +189,10 @@ class _DealScreenState extends ConsumerState<DealScreen> {
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Text('???? ???????? ??', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                              const Text('کارت آماده‌ست', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
                               const SizedBox(height: 10),
                               const Text(
-                                '???? ????? ??? ??? ???? ???? ???? ??????? ???? ?? ???.',
+                                'وقتی مطمئن شدی فقط خودت داری نگاه می‌کنی، دکمه رو بزن.',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(color: Color(0xFFB8B8C5), height: 1.6),
                               ),
@@ -200,7 +200,7 @@ class _DealScreenState extends ConsumerState<DealScreen> {
                               FilledButton(
                                 onPressed: notifier.revealCurrentCard,
                                 style: FilledButton.styleFrom(backgroundColor: const Color(0xFFE0102F)),
-                                child: const Text('?????? ???'),
+                                child: const Text('مشاهده نقش'),
                               ),
                             ],
                           ),
@@ -228,15 +228,15 @@ class _DealScreenState extends ConsumerState<DealScreen> {
                   minimumSize: const Size.fromHeight(54),
                   backgroundColor: const Color(0xFFE0102F),
                 ),
-                child: Text(isLast ? '?????' : '????', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                child: Text(isLast ? 'ذخیره' : 'بعدی', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
               ),
               const SizedBox(height: 6),
               Text(
                 !state.dealRevealed
-                    ? '??? ??? ?? ???? ??'
+                    ? 'اول نقش رو ببین'
                     : (!state.canProceedDeal
-                        ? '??? ?? ???? ?? ??'
-                        : (isLast ? '??? ?? ????????? ????? ?? ?' : '???????? ??? ???? ?')),
+                        ? 'اسم رو وارد کن'
+                        : (isLast ? 'همه چی آماده‌ست، ذخیره کن' : 'آماده‌ای بزن بعدی')),
                 style: const TextStyle(color: Color(0xFFB8B8C5)),
               ),
             ],

@@ -148,7 +148,7 @@ class _BackFace extends StatelessWidget {
               color: Colors.white.withValues(alpha: 0.1),
               border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
             ),
-            child: const Text('???????', style: TextStyle(fontWeight: FontWeight.w600)),
+            child: const Text('توضیحات', style: TextStyle(fontWeight: FontWeight.w600)),
           ),
           const SizedBox(height: 10),
           Text(

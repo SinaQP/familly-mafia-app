@@ -39,7 +39,7 @@ class HomeScreen extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const Text(
-                        '?????',
+                        'مافیا',
                         style: TextStyle(
                           fontSize: 38,
                           fontWeight: FontWeight.w800,
@@ -56,7 +56,7 @@ class HomeScreen extends StatelessWidget {
                             backgroundColor: const Color(0xFFE0102F),
                           ),
                           child: const Text(
-                            '???? ????',
+                            'شروع بازی',
                             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                           ),
                         ),
@@ -71,7 +71,7 @@ class HomeScreen extends StatelessWidget {
                             backgroundColor: const Color(0xAA2B0E16),
                           ),
                           child: const Text(
-                            '???????',
+                            'توضیحات',
                             style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                           ),
                         ),
