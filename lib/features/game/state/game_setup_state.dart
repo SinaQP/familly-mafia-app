@@ -1,6 +1,7 @@
 ﻿import 'dart:math';
 
 import '../domain/game_setup.dart';
+import '../domain/last_move_card.dart';
 import '../domain/role.dart';
 import '../domain/role_faction.dart';
 import '../domain/role_id.dart';
@@ -20,6 +21,7 @@ class GameSetupState {
     this.dealIndex = 0,
     this.dealRevealed = false,
     this.isNightPhase = false,
+    this.lastMoveCards = const [],
   });
 
   final bool loadingRoles;
@@ -35,6 +37,7 @@ class GameSetupState {
   final int dealIndex;
   final bool dealRevealed;
   final bool isNightPhase;
+  final List<LastMoveCard> lastMoveCards;
 
   int get players => playerCount ?? 0;
   int get cityCountValue => cityCount ?? 0;
@@ -108,6 +111,10 @@ class GameSetupState {
 
   bool get canProceedDeal => currentDealName.trim().isNotEmpty;
 
+  bool get areAllLastMoveCardsRevealed =>
+      lastMoveCards.isNotEmpty &&
+      lastMoveCards.every((item) => item.revealed);
+
   GameSetupState copyWith({
     bool? loadingRoles,
     List<Role>? availableRoles,
@@ -126,6 +133,7 @@ class GameSetupState {
     int? dealIndex,
     bool? dealRevealed,
     bool? isNightPhase,
+    List<LastMoveCard>? lastMoveCards,
   }) {
     return GameSetupState(
       loadingRoles: loadingRoles ?? this.loadingRoles,
@@ -141,6 +149,7 @@ class GameSetupState {
       dealIndex: dealIndex ?? this.dealIndex,
       dealRevealed: dealRevealed ?? this.dealRevealed,
       isNightPhase: isNightPhase ?? this.isNightPhase,
+      lastMoveCards: lastMoveCards ?? this.lastMoveCards,
     );
   }
 }

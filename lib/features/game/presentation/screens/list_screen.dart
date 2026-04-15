@@ -1,4 +1,4 @@
-import 'package:audioplayers/audioplayers.dart';
+﻿import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +6,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/widgets/gradient_scaffold.dart';
 import '../../domain/role_faction.dart';
 import '../../state/providers.dart';
-import '../widgets/faction_badge.dart';
 
 class ListScreen extends ConsumerStatefulWidget {
   const ListScreen({super.key});
@@ -21,9 +20,11 @@ class _ListScreenState extends ConsumerState<ListScreen> {
   @override
   void initState() {
     super.initState();
-    Future.microtask(
-      () => ref.read(gameSetupNotifierProvider.notifier).refreshPersistedSetup(),
-    );
+    Future.microtask(() async {
+      final notifier = ref.read(gameSetupNotifierProvider.notifier);
+      await notifier.refreshPersistedSetup();
+      await _syncAudio(ref.read(gameSetupNotifierProvider).isNightPhase);
+    });
   }
 
   @override
@@ -43,12 +44,15 @@ class _ListScreenState extends ConsumerState<ListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ref.listen<bool>(gameSetupNotifierProvider.select((value) => value.isNightPhase), (previous, next) {
-      if (previous == next) {
-        return;
-      }
-      _syncAudio(next);
-    });
+    ref.listen<bool>(
+      gameSetupNotifierProvider.select((value) => value.isNightPhase),
+      (previous, next) {
+        if (previous == next) {
+          return;
+        }
+        _syncAudio(next);
+      },
+    );
 
     final state = ref.watch(gameSetupNotifierProvider);
     final notifier = ref.read(gameSetupNotifierProvider.notifier);
@@ -84,10 +88,13 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Text('لیست آماده نیست', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
+                        const Text(
+                          'اطلاعات بازی آماده نیست',
+                          style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800),
+                        ),
                         const SizedBox(height: 10),
                         const Text(
-                          'هنوز اطلاعاتی ذخیره نشده. اول کارت‌ها رو پخش کن.',
+                          'هنوز اطلاعاتی ذخیره نشده. اول کارت‌ها را پخش کن.',
                           textAlign: TextAlign.center,
                           style: TextStyle(color: Color(0xFFB8B8C5)),
                         ),
@@ -119,7 +126,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                 children: [
                   const Expanded(
                     child: Text(
-                      'لیست بازیکن‌ها',
+                      'مدیریت بازی',
                       textAlign: TextAlign.right,
                       style: TextStyle(fontSize: 30, fontWeight: FontWeight.w800),
                     ),
@@ -135,7 +142,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 12),
               Row(
                 children: [
                   const Text('حالت بازی', style: TextStyle(color: Color(0xFFB8B8C5))),
@@ -148,8 +155,7 @@ class _ListScreenState extends ConsumerState<ListScreen> {
                     ],
                     selected: {state.isNightPhase},
                     onSelectionChanged: (selection) {
-                      final isNight = selection.first;
-                      notifier.setNightPhase(isNight);
+                      notifier.setNightPhase(selection.first);
                     },
                   ),
                 ],
@@ -167,92 +173,27 @@ class _ListScreenState extends ConsumerState<ListScreen> {
               ),
               const SizedBox(height: 8),
               const Text(
-                'نکته: این لیست فقط برای راوی/ادمین نمایش داده می‌شود.',
+                'نقش‌ها از این صفحه منتقل شدند. برای دیدن جزئیات هر بازیکن روی دکمه مشاهده نقش‌ها بزن.',
                 textAlign: TextAlign.right,
                 style: TextStyle(color: Color(0xFFB8B8C5), fontSize: 12),
               ),
-              const SizedBox(height: 10),
-              Expanded(
-                child: ListView.separated(
-                  itemCount: roles.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: 10),
-                  itemBuilder: (context, index) {
-                    final role = roles[index];
-                    final playerName = (role.player ?? '').trim().isEmpty ? 'بازیکن ${index + 1}' : role.player!.trim();
-
-                    return Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              children: [
-                                Text('#${index + 1}', style: const TextStyle(color: Color(0xFFB8B8C5))),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Text(
-                                    playerName,
-                                    textAlign: TextAlign.right,
-                                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
-                                  ),
-                                ),
-                                FactionBadge(faction: role.faction),
-                              ],
-                            ),
-                            const SizedBox(height: 10),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(12),
-                                  child: Container(
-                                    width: 72,
-                                    height: 92,
-                                    color: const Color(0xFF161620),
-                                    alignment: Alignment.center,
-                                    child: Image.asset(
-                                      role.imageAsset,
-                                      width: 72,
-                                      height: 92,
-                                      fit: BoxFit.contain,
-                                      errorBuilder: (context, error, stackTrace) => const Icon(
-                                        Icons.image_not_supported_outlined,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                      Text(
-                                        role.name,
-                                        textAlign: TextAlign.right,
-                                        style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        role.description,
-                                        textAlign: TextAlign.right,
-                                        style: const TextStyle(
-                                          color: Color(0xFFB8B8C5),
-                                          height: 1.6,
-                                          fontSize: 13,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                ),
+              const Spacer(),
+              FilledButton(
+                onPressed: () => context.go('/player-info'),
+                style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+                child: const Text('مشاهده نقش‌ها'),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => context.go('/last-move-card'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+                child: const Text('کارت حرکت آخر'),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton(
+                onPressed: () => context.go('/timer'),
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(54)),
+                child: const Text('تایمر بازی'),
               ),
             ],
           ),

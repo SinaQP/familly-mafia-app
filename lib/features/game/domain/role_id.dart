@@ -1,5 +1,6 @@
 ﻿enum RoleId {
   angel('angel'),
+  chaplin('chaplin'),
   citizen('citizen'),
   detective('detective'),
   doctor('doctor'),
@@ -29,3 +30,4 @@
     );
   }
 }
+

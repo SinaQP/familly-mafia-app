@@ -5,10 +5,27 @@ import 'package:flutter_riverpod/legacy.dart' show StateNotifier;
 import '../data/game_setup_repository.dart';
 import '../data/role_catalog.dart';
 import '../domain/game_setup.dart';
+import '../domain/last_move_card.dart';
 import '../domain/role.dart';
 import '../domain/role_faction.dart';
 import '../domain/role_id.dart';
 import 'game_setup_state.dart';
+
+const _lastMoveCardTitles = <String>[
+  'حدس نقش',
+  'سرگیجه',
+  'آینه',
+  'مانیساف',
+  'دال',
+];
+
+const _lastMoveCardLabels = <String>[
+  'کارت یک',
+  'کارت دو',
+  'کارت سه',
+  'کارت چهار',
+  'کارت پنج',
+];
 
 class GameSetupNotifier extends StateNotifier<GameSetupState> {
   GameSetupNotifier({
@@ -179,6 +196,7 @@ class GameSetupNotifier extends StateNotifier<GameSetupState> {
     );
 
     await _repository.saveSetup(payload);
+    await _repository.clearLastMoveCards();
 
     state = state.copyWith(persistedSetup: payload);
     return true;
@@ -263,6 +281,37 @@ class GameSetupNotifier extends StateNotifier<GameSetupState> {
     state = state.copyWith(isNightPhase: isNight);
   }
 
+  Future<void> loadOrInitializeLastMoveCards() async {
+    final stored = await _repository.loadLastMoveCards();
+    if (stored != null && stored.length == _lastMoveCardLabels.length) {
+      state = state.copyWith(lastMoveCards: stored);
+      return;
+    }
+
+    final fresh = _buildLastMoveCards();
+    await _repository.saveLastMoveCards(fresh);
+    state = state.copyWith(lastMoveCards: fresh);
+  }
+
+  Future<void> revealLastMoveCard(int cardId) async {
+    if (state.lastMoveCards.isEmpty) {
+      return;
+    }
+
+    final next = state.lastMoveCards
+        .map((item) => item.id == cardId && !item.revealed ? item.copyWith(revealed: true) : item)
+        .toList(growable: false);
+
+    state = state.copyWith(lastMoveCards: next);
+    await _repository.saveLastMoveCards(next);
+  }
+
+  Future<void> refreshLastMoveCards() async {
+    final fresh = _buildLastMoveCards();
+    state = state.copyWith(lastMoveCards: fresh);
+    await _repository.saveLastMoveCards(fresh);
+  }
+
   Role? _roleById(RoleId roleId) {
     for (final role in state.availableRoles) {
       if (role.id == roleId) {
@@ -315,5 +364,26 @@ class GameSetupNotifier extends StateNotifier<GameSetupState> {
     }
 
     state = state.copyWith(selectedRoles: next);
+  }
+
+  List<LastMoveCard> _buildLastMoveCards() {
+    final titles = [..._lastMoveCardTitles];
+    for (var i = titles.length - 1; i > 0; i--) {
+      final j = _random.nextInt(i + 1);
+      final temp = titles[i];
+      titles[i] = titles[j];
+      titles[j] = temp;
+    }
+
+    return List<LastMoveCard>.generate(
+      _lastMoveCardLabels.length,
+      (index) => LastMoveCard(
+        id: index + 1,
+        label: _lastMoveCardLabels[index],
+        title: titles[index],
+        revealed: false,
+      ),
+      growable: false,
+    );
   }
 }
